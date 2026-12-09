@@ -1,10 +1,29 @@
 # By Lantern's Glow: backlog
 
-Updated 2026-11-18 with v0.19.0. BC decides the order.
+Updated 2026-12-08 with v0.21.0. BC decides the order.
 
 ## Done
 
-- v0.20.0 (2026-12-08, built, not released yet), A world four times the size (asked for by BC, Release B of the improvement plan, kit 1.29.0):
+- v0.21.0 (2026-12-08), Bigger peaks and canyon (asked for by BC, "Grow snow and canyon", kit 1.29.0):
+  - Snowy Peaks grows into its new space. Frostlight Pass climbs switchbacks to a lamp-lit mountain lodge, behind a deep snowdrift the Shovel digs away. Aurora Lake is a frozen lake with ice-fishing huts and a lantern cairn on an island. Soft aurora bands fill the sky there at night.
+  - Sunny Canyon grows too. The Red Mesas sit up a high ledge that Bram's Rope Ladder climbs, with an old watchtower on the highest mesa. Starfall Oasis has palms around a spring, an adobe ruin and a ring of standing stones.
+  - Four new signposts (20 in all), benches and lamp posts in each new area.
+  - Four new sets of 6 finds: Lodge Mementos, Aurora Keepsakes, Mesa Relics and Starfall Finds. 204 finds in 37 sets. Four new museum cases on the hall's back wall.
+  - Two new Journal pages: Pass and Lake, Mesas and Oasis.
+
+### Judgment calls in v0.21.0 (BC to confirm or change)
+
+1. The two new Journal pages sit after "Orchard and Cove", before Wildlife, not at the very end. Older suites count the last pages from the end.
+2. The four new museum cases stand against the hall's back wall. The hall did not grow.
+3. The watchtower's mesa is 5 x 5 so the whole tower fits on a phone held sideways.
+4. With the Shovel, walking up to the drift shows a short note. A digs it. The drift stays dug.
+5. The Rope Ladder ledge reuses the Deep Cave ladder art.
+6. Aurora Lake and Starfall Oasis are open on foot. Only Frostlight Pass and the Red Mesas sit behind an upgrade.
+7. Key to the Hollow now needs all 37 sets, counted live as in v0.20.0. A player with 33 sees it as not earned until the four new sets are in.
+8. Tester tools gained "Snowdrift dug" and "Rope Ladder (Bram)" switches and four teleports.
+9. No Christmas decorations in the new areas yet.
+
+- v0.20.0 (2026-12-08), A world four times the size (asked for by BC, Release B of the improvement plan, kit 1.29.0):
   - The grid grows from 120 x 140 to 240 x 240. The overworld is 240 x 120, four times the old 120 x 60. Every old region keeps its content tile for tile. Old saves and `WV1:` codes move with it.
   - Four new areas: Lantern Fen (needs the Lantern), Stargazer Ridge with its lookout tower, Moonlit Orchard over a sandy causeway and Chapel Cove with its ruined chapel. A second boat sails from the East Dock to Chapel Cove.
   - Five new signposts (16 in all), 10 benches that face a view, lamp posts at path crossings, drifting wisps in the Fen.
@@ -14,7 +33,7 @@ Updated 2026-11-18 with v0.19.0. BC decides the order.
 ### Judgment calls in v0.20.0 (BC to confirm or change)
 
 1. Four small find sets came with the new land, so it has something to find. The plan had new finds in Release C.
-2. Snowy Peaks and Sunny Canyon have room to grow, but the new space is plain cliff and mesa until v0.21.0.
+2. Snowy Peaks and Sunny Canyon had room to grow, but the new space was plain cliff and mesa until v0.21.0.
 3. The East Dock sits on Amber Beach's east sand spit, about 19 tiles from Captain Wren's dock.
 4. Key to the Hollow now needs all 33 sets. The museum counts it live, so a player who had all 29 old sets sees it as not earned again until the four new sets are in.
 5. The Wanderer stamp still means the four old lands.
