@@ -4,11 +4,30 @@ Updated 2026-11-18 with v0.19.0. BC decides the order.
 
 ## Done
 
+- v0.20.0 (2026-12-08, built, not released yet), A world four times the size (asked for by BC, Release B of the improvement plan, kit 1.29.0):
+  - The grid grows from 120 x 140 to 240 x 240. The overworld is 240 x 120, four times the old 120 x 60. Every old region keeps its content tile for tile. Old saves and `WV1:` codes move with it.
+  - Four new areas: Lantern Fen (needs the Lantern), Stargazer Ridge with its lookout tower, Moonlit Orchard over a sandy causeway and Chapel Cove with its ruined chapel. A second boat sails from the East Dock to Chapel Cove.
+  - Five new signposts (16 in all), 10 benches that face a view, lamp posts at path crossings, drifting wisps in the Fen.
+  - Four new sets of 6 finds: Fen Keepsakes, Star Charts, Orchard Keepsakes and Chapel Relics. 180 finds in 33 sets.
+  - Housekeeping: version codes in step (8), `tools/build.sh` refuses a mismatch, full screen on the first press from the kit.
+
+### Judgment calls in v0.20.0 (BC to confirm or change)
+
+1. Four small find sets came with the new land, so it has something to find. The plan had new finds in Release C.
+2. Snowy Peaks and Sunny Canyon have room to grow, but the new space is plain cliff and mesa until v0.21.0.
+3. The East Dock sits on Amber Beach's east sand spit, about 19 tiles from Captain Wren's dock.
+4. Key to the Hollow now needs all 33 sets. The museum counts it live, so a player who had all 29 old sets sees it as not earned again until the four new sets are in.
+5. The Wanderer stamp still means the four old lands.
+6. The Deep Cave suite `t21_deep` fails at Bram's step on both v0.19.1 and v0.20.0. It is an old suite problem, not new.
+7. Found by the fresh review and fixed before release: the causeway first started on the west Shore, so the Orchard, Cove and East Dock boat got round the bridge. It now starts on Amber Beach, behind the bridge.
+8. A backup code made in v0.20.0 lands in the wrong place in Pixel Hollow until Pixel Hollow gets the same world growth. Codes from Pixel Hollow work here.
+9. `t35_standards` crashes in its controller part on BC's PC on v0.19.1 and v0.20.0 alike. Every check before that part passes. A suite or PC problem, to look at later.
+
 - v0.19.1 (2026-11-18): start screen title (G5.21 Title, asked for by BC). The name sits in the dead center, above the buttons, in Marcellus (SIL Open Font License 1.1), on the start screen, the game page and the Game Shelf card. Kit 1.15.0.
 
 - v0.19.0 (2026-11-18), Release 8 and the title track (kit 1.14.0): Back at the top left of every full-screen card through the kit `BC.header` (asked for by BC, G5.30). The fit check passes at 12 sizes upright and sideways (G6.18). The start screen plays "Morning" (asked for by BC, G5.21).
 
-### Judgment calls in v0.19.0 (BC to confirm)
+### Judgment calls in v0.19.0 (confirmed by BC 2026-11-19)
 
 1. Your character keeps Done (not Back) at the top left: it confirms the look.
 2. The Journal's "< Back" page button became "< Prev", so it is not mistaken for the panel's Back.
@@ -26,8 +45,11 @@ Updated 2026-11-18 with v0.19.0. BC decides the order.
 
 ## Now
 
-1. Open items in `STANDARDS_OVERRIDES.md`: Patch.gg music (G8.1). BC tries v0.17.0 on a real phone and controller.
-2. Done 2026-11-17: one start screen layout across every game (G5.21). Each game has its own scene.
+- Staged for the next release (BC, 2026-11-19, 10:32 PM): full screen by default in the browser (G5.11, standards 19b). Pull kit 1.17.0 `bc_kit.js`: `BC.settings(...).finish()` turns on full screen at the first tap, click or key press and remembers when the player turns it off. Also take G6.20 (smooth at up to 120 frames a second) at the same release.
+1. Playtest sweep results (BC, 2026-11-19, 8:59 PM):
+   - Good: plays on his phone with sound, Xbox controller in every menu, lantern finds after dark, upright fits. The real device check is done.
+   - All judgment calls from v0.19.0 confirmed.
+2. Open items in `STANDARDS_OVERRIDES.md`: Patch.gg music (G8.1).
 
 ## Asked for by BC, not built yet
 
@@ -39,6 +61,73 @@ Updated 2026-11-18 with v0.19.0. BC decides the order.
 2. A seventh region with new find sets, toward the goal of 300 finds and 10 regions.
 3. Music per region from Suno or Patch.gg (closes G8.1).
 4. Xbox controller rumble in the Android app (closes G5.11).
+
+## Improvement plan (proposed 2026-12-08, BC picks)
+
+Written after a look at all three Hollow games. By Lantern's Glow and Pixel Hollow share almost the same game file (same 120 x 140 map, same 156 or 148 finds, only the view and names differ). Keeper of the Hollow grew from this game and added a lot since. Items marked **Shared** get built here first and then ported to Pixel Hollow, because the two files are so close. Nothing here is approved yet.
+
+### The feel to keep
+
+- Night and lantern light are the heart of this game. Pixel Hollow is the bright daytime one. Keeper is the 3D one.
+- The angled view, the Dawn Peaks start screen, the storybook talk box and the music made in code.
+- The five pillars: no combat, no limits, no way to lose, finding things is the reward, upgrades open doors.
+
+### Release A: housekeeping (small, do first)
+
+1. Pull kit 1.17.0: full screen by default and G6.20 (already staged).
+2. Fix the version code mismatch: `VERSION_CODE=5` in `game/index.html` but `versionCode 7` in `android/app/build.gradle`. Add the missing check to `tools/build.sh`, which CLAUDE.md says refuses a mismatch but does not.
+3. Bring `HANDOFF.md` up to date (it still says v0.19.0, kit 1.9.0 and the Lantern Hill card). Take the done Release 8 open item off this list.
+4. The what's-new card (idea 1). **Shared.**
+
+### Release B: a world four times the size (Shared)
+
+The overworld is 120 x 60 tiles today. The caves, rooms, Snowy Peaks and Sunny Canyon sit below it in the same 120 x 140 grid, so the overworld cannot grow in place.
+
+1. Grow the grid and move every region but the overworld into new rows. Home Meadows becomes 240 x 120 tiles (4 times the area). Snowy Peaks and Sunny Canyon each grow to 120 x 76 (4 times).
+2. The seeded meadow loop (x under 60, y under 60) stays untouched at the same spot. New land goes east and north of it, after the loop, with new seeds.
+3. One save step: a `wv` field (world version, safe default 1). Old saves move the player, pins and placed things in moved regions by their region's offset. Treasure and set ids never change. Backup codes (`WV1:`) keep working.
+4. Walk speed stays the same. A bigger world needs more ways around it: more named signposts for fast travel (11 today, about 24 after), more hollow-log tunnels and a second boat.
+5. Draw only what is on screen (check `renderIso()` culls by tile). Test on the phone and the Retroid before release. Keeper's lesson: grow once, in one step, after moving the regions first. Keeper grew three times in eight days and each step cost save moves and broken tests.
+6. `t27_reach` must pass on the new map: every find reachable.
+
+### Release C: fill the new land (Shared core, own sets)
+
+1. New areas in the new ground. Ideas that fit this game: Lantern Fen (marsh with will-o-wisp lights), the Moonlit Orchard, Stargazer Ridge with a lookout tower, the Sunken Chapel by the sea.
+2. New find sets toward the old goal of 300 finds and 10 regions (156 today). About 8 new sets of 6 to 8 finds.
+3. Two new neighbors with a want and a gift each.
+4. One lit landmark per area, lamps at path crossings and benches that face a view (Keeper's design rules). Keep clutter clear of finds so finds do not sit in bare patches.
+
+### Release D: help finding things (Shared)
+
+1. A one-line hint for every find in the Journal and a pinned hint on the Map (Keeper v0.26.0).
+2. The Map zooms and pans, with pins and area names. A 4x world will not fit on one screen.
+3. Own feel: the lantern glows warmer near an unfound find (Keeper v0.26.0).
+
+### Release E: nights worth waiting for (own feel)
+
+1. Night kinds on a cycle: clear moon, mist, light rain, fireflies (Keeper v0.25.0). A short note at nightfall says which night it is.
+2. Night Wonders: a find set that shows only on its own kind of night.
+3. A night wanderer who moves each night and gives one lead, then pins it on the Map (Keeper's Tansy, with an original character for this game).
+4. More life after dark: fireflies, moths, frogs and rings on ponds, all made in code.
+
+### Release F: a gentle thread to follow (Shared idea, own story)
+
+1. A light story with a goal, told in the talk box: lantern shards scattered over the Hollow, one per region, each given by a keeper character for a favor or a riddle (Keeper's Waylight, much smaller).
+2. Each shard gives a boon you can feel: the lantern reaches further, finds glint nearby, the pet sniffs further, the boots run faster (Keeper v0.34.0). Each shard lights something you can see, such as a lamp on a hilltop.
+3. A short opening story on a new game, skippable (Keeper v0.22.0 in a small form).
+
+### Release G: more to do on the way (Shared)
+
+1. Swimming with no breath meter, so the sea and lakes become places to explore (Keeper v0.7).
+2. Message bottles on the shore, treasure maps with riddles and secret chests (Keeper v0.7 to v0.17).
+3. Neighbors walk a daily route instead of standing still (Keeper v0.9).
+4. A song per area (closes part of G8.1 if made from tracks, or stays in code).
+
+### Release H: own feel extras
+
+1. Height in the angled view: cliffs and ledges with ladders, so the angled view earns its place (Keeper v0.4 and v0.17, made flat-friendly).
+2. More Lantern Lights sets in the new areas.
+3. Rumble on the Xbox controller in the Android app (idea 4, G5.11).
 
 ## Unfinished standards items (2026-11-15)
 
@@ -74,7 +163,7 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 - 2026-11-15, 10:07 PM: no Google Play store and no end-to-end testing in this project. Update the older test suites to the new title card (done the same night).
 - 2026-11-15, 9:14 PM: BC said yes to the Release 4 order. By Lantern's Glow goes first and its HTML pieces join the shared kit (1.9.0), so Pixel Hollow can reuse them.
 
-## Judgment calls in v0.17.0 (BC to confirm)
+## Judgment calls in v0.17.0 (confirmed by BC 2026-11-19)
 
 1. Lantern Lights follow the old night rule: after 6 museum donations they show by day too, still only inside the lantern light. With Day and night off they show at any time inside the light.
 2. The talk box stays where messages already sit, growing up from 40 percent down the screen so it never covers the keeper. Keeper of the Hollow puts its box low on the screen.
@@ -82,7 +171,7 @@ From the Open items in `STANDARDS_OVERRIDES.md`, plus what has not been tried on
 4. A tap on the world while the talk box is open turns the page and does not start walking.
 5. Speakers on the ribbon: every neighbor, Ada and the Merchant. Signs, mail and tips show without a ribbon.
 
-## Judgment calls in v0.18.0 (BC to confirm)
+## Judgment calls in v0.18.0 (confirmed by BC 2026-11-19)
 
 1. Records shows the game's own 18 stamps as its achievements, the same as Keeper of the Hollow. Ten Sets and Curator take longer than two hours. They were in the game before G4.10.
 2. Change controls replaces the old controller rows in Settings, so keys and buttons live on one page. Old button choices carried over.
