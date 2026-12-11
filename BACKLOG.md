@@ -1,8 +1,11 @@
 # By Lantern's Glow: backlog
 
-Updated 2026-12-08 with v0.21.0. BC decides the order.
+Updated 2026-12-11 with v0.21.1. BC decides the order.
 
 ## Done
+
+- v0.21.1 (2026-12-11), two fixes (asked for by BC), found by Pixel Hollow's v0.20.0 review: a pin on a treasure from the new areas stays after a restart, and hints for treasures behind the bridge name the bridge in the Moonlit Orchard and Chapel Cove too (`pastBridge()`, from Pixel Hollow).
+  - Judgment calls: Lantern Fen and Stargazer Ridge finds now show two hint lines before the bridge is built (the Lantern line, then the bridge line). The new pin check covers quit and Continue. Picking a slot and deleting a slot use the same check but have no test of their own yet. `t35_standards` now expects the version from the game and Full screen On (kit 1.17 and later).
 
 - v0.21.0 (2026-12-08), Bigger peaks and canyon (asked for by BC, "Grow snow and canyon", kit 1.29.0):
   - Snowy Peaks grows into its new space. Frostlight Pass climbs switchbacks to a lamp-lit mountain lodge, behind a deep snowdrift the Shovel digs away. Aurora Lake is a frozen lake with ice-fishing huts and a lantern cairn on an island. Soft aurora bands fill the sky there at night.
@@ -64,7 +67,6 @@ Updated 2026-12-08 with v0.21.0. BC decides the order.
 
 ## Now
 
-- Staged for the next release (BC, 2026-11-19, 10:32 PM): full screen by default in the browser (G5.11, standards 19b). Pull kit 1.17.0 `bc_kit.js`: `BC.settings(...).finish()` turns on full screen at the first tap, click or key press and remembers when the player turns it off. Also take G6.20 (smooth at up to 120 frames a second) at the same release.
 1. Playtest sweep results (BC, 2026-11-19, 8:59 PM):
    - Good: plays on his phone with sound, Xbox controller in every menu, lantern finds after dark, upright fits. The real device check is done.
    - All judgment calls from v0.19.0 confirmed.
@@ -91,7 +93,7 @@ Written after a look at all three Hollow games. By Lantern's Glow and Pixel Holl
 - The angled view, the Dawn Peaks start screen, the storybook talk box and the music made in code.
 - The five pillars: no combat, no limits, no way to lose, finding things is the reward, upgrades open doors.
 
-### Release A: housekeeping (small, do first)
+### Release A: housekeeping (small, do first, items 1 to 3 done in v0.20.0)
 
 1. Pull kit 1.17.0: full screen by default and G6.20 (already staged).
 2. Fix the version code mismatch: `VERSION_CODE=5` in `game/index.html` but `versionCode 7` in `android/app/build.gradle`. Add the missing check to `tools/build.sh`, which CLAUDE.md says refuses a mismatch but does not.
